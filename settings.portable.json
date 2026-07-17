@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "theme": "dark",
+  "tui": "fullscreen",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}
