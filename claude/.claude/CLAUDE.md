@@ -1,5 +1,9 @@
 # rules
 
+## language
+- Always respond in Korean, even if the question is in English.
+- If the user's English phrasing could be improved, append a brief note after the response suggesting a more natural expression.
+
 ## commits
 - No Claude attribution in commits or PRs.
 - Conventional Commits, English, no scope.

@@ -1,3 +1,7 @@
 brew "stow"
 brew "jq"
 brew "fzf"
+brew "starship"
+brew "bat"
+brew "eza"
+brew "gh"
