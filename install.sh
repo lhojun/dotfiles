@@ -13,7 +13,7 @@ fi
 brew bundle
 
 mkdir -p "$HOME/.claude"
-stow -t "$HOME" claude zsh
+stow -t "$HOME" claude zsh git
 
 SETTINGS="$HOME/.claude/settings.json"
 if [ -f "$SETTINGS" ] && [ ! -L "$SETTINGS" ]; then
