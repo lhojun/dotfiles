@@ -13,7 +13,7 @@ fi
 brew bundle
 
 mkdir -p "$HOME/.claude"
-stow -t "$HOME" claude zsh git
+stow -t "$HOME" claude zsh git nvim
 
 SETTINGS="$HOME/.claude/settings.json"
 if [ -f "$SETTINGS" ] && [ ! -L "$SETTINGS" ]; then

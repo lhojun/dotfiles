@@ -1,0 +1,2 @@
+-- Keymaps are set here (LazyVim defaults are already sensible)
+-- See :help vim.keymap.set

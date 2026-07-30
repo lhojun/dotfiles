@@ -1,0 +1,2 @@
+-- Autocmds are set here
+-- See :help nvim_create_autocmd
