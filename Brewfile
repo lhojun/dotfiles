@@ -21,6 +21,6 @@ brew "docker"
 
 # apps
 cask "visual-studio-code"
-cask "intellij-idea-ce"
+cask "intellij-idea"
 cask "slack"
 cask "notion"
