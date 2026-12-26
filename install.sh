@@ -13,7 +13,9 @@ fi
 brew bundle
 
 mkdir -p "$HOME/.claude"
-stow -t "$HOME" claude zsh git nvim
+stow -t "$HOME" claude zsh git nvim tmux
+
+npm install -g @anthropic-ai/claude-code
 
 SETTINGS="$HOME/.claude/settings.json"
 if [ -f "$SETTINGS" ] && [ ! -L "$SETTINGS" ]; then

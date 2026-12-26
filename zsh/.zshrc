@@ -1,3 +1,4 @@
+. $(brew --prefix asdf)/libexec/asdf.sh
 source <(fzf --zsh)
 eval "$(starship init zsh)"
 
