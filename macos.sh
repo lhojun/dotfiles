@@ -10,6 +10,14 @@ fi
 defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool true
 defaults write -g NSGlassTintAmount -float 0.50
 
+# clock and battery
+defaults write -g AppleICUForce24HourTime -bool true
+defaults write -g AppleICUForce12HourTime -bool false
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
+
+# display sleep in minutes, 0 = never (asks for password)
+{ sudo pmset -b displaysleep 5 && sudo pmset -c displaysleep 0; } || echo "macos.sh: could not set display sleep"
+
 # dock
 defaults write com.apple.dock tilesize -int 50
 defaults write com.apple.dock show-recents -bool false
@@ -49,6 +57,6 @@ tell application "Terminal"
 end tell
 APPLESCRIPT
 
-killall Dock Finder WindowManager 2>/dev/null || true
+killall Dock Finder WindowManager ControlCenter 2>/dev/null || true
 
 echo "Done. Log out and back in for all changes to apply."
