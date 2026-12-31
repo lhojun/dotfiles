@@ -41,6 +41,14 @@ for action in \
   defaults write com.knollsoft.Rectangle "$action" -dict
 done
 
+# terminal (may ask for permission to control Terminal)
+osascript <<'APPLESCRIPT' || echo "macos.sh: could not set Terminal font"
+tell application "Terminal"
+  set font name of default settings to "JetBrainsMonoNFM-Regular"
+  set font size of default settings to 13
+end tell
+APPLESCRIPT
+
 killall Dock Finder WindowManager 2>/dev/null || true
 
 echo "Done. Log out and back in for all changes to apply."
