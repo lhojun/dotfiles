@@ -17,7 +17,6 @@ brew "gh"
 brew "asdf"
 brew "neovim"
 brew "tmux"
-brew "docker"
 
 # apps
 cask "visual-studio-code"
@@ -28,6 +27,7 @@ cask "tailscale-app"
 cask "termius"
 cask "rectangle"
 cask "google-chrome"
+cask "orbstack"
 
 # fonts
 cask "font-jetbrains-mono-nerd-font"
