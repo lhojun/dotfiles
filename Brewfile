@@ -1,5 +1,6 @@
 # core
 brew "stow"
+brew "mas"
 brew "jq"
 
 # shell
@@ -27,3 +28,11 @@ cask "notion"
 cask "tailscale-app"
 cask "termius"
 cask "rectangle"
+cask "google-chrome"
+
+# fonts
+cask "font-jetbrains-mono-nerd-font"
+
+# app store (requires App Store sign-in)
+mas "KakaoTalk", id: 869223134
+mas "WireGuard", id: 1451685025
