@@ -21,6 +21,26 @@ defaults write com.apple.finder ShowPathbar -bool true
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
+# rectangle (917504 = ctrl + opt + shift)
+defaults write com.knollsoft.Rectangle alternateDefaultShortcuts -bool true
+defaults write com.knollsoft.Rectangle allowAnyShortcut -bool true
+defaults write com.knollsoft.Rectangle subsequentExecutionMode -int 1
+defaults write com.knollsoft.Rectangle windowSnapping -int 2
+defaults write com.knollsoft.Rectangle larger -dict keyCode -int 24 modifierFlags -int 917504
+defaults write com.knollsoft.Rectangle smaller -dict keyCode -int 27 modifierFlags -int 917504
+defaults write com.knollsoft.Rectangle firstTwoThirds -dict keyCode -int 14 modifierFlags -int 917504
+defaults write com.knollsoft.Rectangle lastTwoThirds -dict keyCode -int 15 modifierFlags -int 917504
+
+# rectangle: disabled shortcuts
+for action in \
+  center firstThird centerThird lastThird \
+  firstFourth thirdFourth lastFourth \
+  firstThreeFourths centerThreeFourths lastThreeFourths centerTwoThirds \
+  topLeftSixth topCenterSixth topRightSixth bottomCenterSixth bottomRightSixth \
+  moveLeft moveRight moveUp moveDown; do
+  defaults write com.knollsoft.Rectangle "$action" -dict
+done
+
 killall Dock Finder WindowManager 2>/dev/null || true
 
 echo "Done. Log out and back in for all changes to apply."
