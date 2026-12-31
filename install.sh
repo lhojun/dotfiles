@@ -25,3 +25,5 @@ if [ -f "$SETTINGS" ] && [ ! -L "$SETTINGS" ]; then
 else
   cp settings.portable.json "$SETTINGS"
 fi
+
+./macos.sh
