@@ -18,6 +18,9 @@ defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool 
 # display sleep in minutes, 0 = never (asks for password)
 { sudo pmset -b displaysleep 5 && sudo pmset -c displaysleep 0; } || echo "macos.sh: could not set display sleep"
 
+# sleep with ctrl + opt + cmd + q (must match the Apple menu title)
+defaults write -g NSUserKeyEquivalents -dict-add "잠자기" "^~@q"
+
 # dock
 defaults write com.apple.dock tilesize -int 50
 defaults write com.apple.dock show-recents -bool false
