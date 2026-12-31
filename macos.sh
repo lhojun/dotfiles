@@ -52,10 +52,14 @@ done
 # terminal (may ask for permission to control Terminal)
 osascript <<'APPLESCRIPT' || echo "macos.sh: could not set Terminal font"
 tell application "Terminal"
-  set font name of default settings to "JetBrainsMonoNFM-Regular"
+  set font name of default settings to "JetBrainsMono Nerd Font Mono"
   set font size of default settings to 13
 end tell
 APPLESCRIPT
+font="$(osascript -e 'tell application "Terminal" to get font name of default settings' 2>/dev/null || true)"
+if [ "$font" != "JetBrainsMonoNFM-Regular" ]; then
+  echo "macos.sh: Terminal font not applied. Log out of macOS, log back in, and run ./macos.sh again."
+fi
 
 killall Dock Finder WindowManager ControlCenter 2>/dev/null || true
 
