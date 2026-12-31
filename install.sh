@@ -31,3 +31,8 @@ else
 fi
 
 ./macos.sh
+
+# first launch sets up the docker engine and cli
+if [ "$(uname -s)" = "Darwin" ] && [ ! -d "$HOME/.orbstack" ]; then
+  open -a OrbStack || true
+fi
