@@ -1,4 +1,4 @@
-. $(brew --prefix asdf)/libexec/asdf.sh
+export PATH="$HOME/.local/bin:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 source <(fzf --zsh)
 eval "$(starship init zsh)"
 

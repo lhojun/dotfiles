@@ -13,9 +13,13 @@ fi
 brew bundle
 
 mkdir -p "$HOME/.claude"
-stow -t "$HOME" claude zsh git nvim tmux
+stow -t "$HOME" claude zsh git nvim tmux asdf
 
-npm install -g @anthropic-ai/claude-code
+export PATH="$HOME/.local/bin:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+asdf plugin list 2>/dev/null | grep -qx nodejs || asdf plugin add nodejs
+(cd "$HOME" && asdf install)
+
+curl -fsSL https://claude.ai/install.sh | bash
 
 SETTINGS="$HOME/.claude/settings.json"
 if [ -f "$SETTINGS" ] && [ ! -L "$SETTINGS" ]; then
